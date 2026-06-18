@@ -24,8 +24,7 @@
 - [Audit Logging](#-audit-logging)
 - [Debugging Journal](#-debugging-journal)
 - [Threat Model](#-threat-model)
-- [JD Alignment](#-jd-alignment)
-- [Roadmap](#-roadmap)
+
 
 ---
 
@@ -78,32 +77,32 @@ request**, with zero implicit trust granted by network position alone.
                           ③ Auth code  ④ Token exchange
                                           │
 ┌─────────────────────────────────────────┼─────────────────────────┐
-│                    AWS EC2 (t2.micro — Free Tier)                  │
-│                                          │                          │
-│  ┌────────────────────────────────────┐ │                          │
-│  │     Nginx — Reverse Proxy (:80)     │ │                          │
-│  │  ────────────────────────────────   │ │                          │
-│  │  • Logs every inbound request       │ │                          │
-│  │  • Forwards to Flask on :5000       │ │                          │
-│  └─────────────────┬────────────────────┘ │                          │
-│                    │ proxy_pass            │                          │
-│                    ▼                       │                          │
-│  ┌────────────────────────────────────┐   │                          │
-│  │   Flask App — Zero Trust Gateway    │◄──┘                          │
-│  │  ────────────────────────────────   │                              │
-│  │  ① No session → redirect to Auth0   │                              │
-│  │  ⑤ Validate JWT signature + expiry  │                              │
-│  │  ⑥ Check role claim == required     │                              │
-│  │  ⑦ Grant / Deny + log every event   │                              │
-│  │                                      │                              │
-│  │  @require_auth_and_role decorator   │                              │
-│  │  enforces checks on every route     │                              │
-│  └─────────────────┬────────────────────┘                              │
-│                    │                                                  │
-│                    ▼                                                  │
-│         /home/ec2-user/.../access.log                                  │
-│         (structured JSON audit trail)                                  │
-└──────────────────────────────────────────────────────────────────────┘
+│                    AWS EC2 (t2.micro — Free Tier)                 │
+│                                            │                      │
+│  ┌────────────────────────────────────┐    │                      │
+│  │     Nginx — Reverse Proxy (:80)     │   │                      │
+│  │  ────────────────────────────────   │   │                      │
+│  │  • Logs every inbound request       │   │                       │
+│  │  • Forwards to Flask on :5000       │   │                      │
+│  └─────────────────┬───────────────────┘   │                      │
+│                    │ proxy_pass            │                      │
+│                    ▼                       │                      │
+│  ┌────────────────────────────────────┐                           │
+│  │   Flask App — Zero Trust Gateway    │◄──┘                      │
+│  │  ────────────────────────────────   │                          │
+│  │  ① No session → redirect to Auth0   │                          │
+│  │  ⑤ Validate JWT signature + expiry  │                          │
+│  │  ⑥ Check role claim == required     │                          │
+│  │  ⑦ Grant / Deny + log every event   │                          │
+│  │                                     │                          │
+│  │  @require_auth_and_role decorator   │                          │
+│  │  enforces checks on every route     │                          │
+│  └─────────────────┬───────────────────┘                          │
+│                    │                                              │
+│                    ▼                                              │
+│         /home/ec2-user/.../access.log                             │
+│         (structured JSON audit trail)                             │
+└───────────────────────────────────────────────────────────────────┘
 ```
 
 ---
@@ -204,7 +203,7 @@ Name:     Add Roles to Token
 Trigger:  Login / Post Login
 Runtime:  Node 22
 ```
-
+Sometimes module are in use they cannot add when your free limit end
 Add module: `axios` v`0.27.2`
 Add secrets: `DOMAIN`, `CLIENT_ID`, `CLIENT_SECRET`
 
@@ -356,30 +355,6 @@ Full threat model: [`docs/THREAT-MODEL.md`](docs/THREAT-MODEL.md)
 
 ---
 
-## 🗺️ JD Alignment
-
-| Cohesity JD Requirement | Demonstrated By |
-|---------------------------|-------------------|
-| Zero Trust identity principles | Full architecture built around explicit verification + Least Privilege |
-| OIDC / OAuth 2.0 | Authorization Code flow via Authlib, JWT validation |
-| Adaptive and risk-based access policies | Role-based authorisation decorator, extensible to device/network signals |
-| Audit and compliance support | Structured JSON audit log, SOC 2 / ISO 27001 mapping |
-| AI tool usage | Claude AI used throughout design, debugging, and documentation |
-| Device Posture (future) | Architected for extension — see Roadmap |
-
----
-
-## 🔮 Roadmap
-
-- [ ] **Device posture simulation** — custom header check simulating MDM compliance status
-- [ ] **Adaptive risk scoring** — flag logins from new IPs, require step-up verification
-- [ ] **CloudWatch integration** — ship `access.log` to CloudWatch Logs for centralised SIEM-style querying
-- [ ] **Step-up authentication** — re-verify with stronger factor before sensitive routes
-- [ ] **Okta migration** — replicate this gateway using Okta as IdP when tenant access is available
-- [ ] **HTTPS via Let's Encrypt** — currently HTTP-only for lab simplicity
-
----
-
 ## 📄 License
 
 MIT License — see [LICENSE](LICENSE)
@@ -389,13 +364,7 @@ MIT License — see [LICENSE](LICENSE)
 ## 👤 Author
 
 **Vaishnavi Chavan**
-Final-year Computer Engineering student · Minor in Cybersecurity
-Aspiring IAM Engineer — Okta & Microsoft Entra
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=flat-square&logo=linkedin)](https://linkedin.com/in/YOUR-PROFILE)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=flat-square&logo=github)](https://github.com/VS-cyber-sec)
-
----
 
 <div align="center">
 
