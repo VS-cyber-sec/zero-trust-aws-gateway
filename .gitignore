@@ -1,0 +1,22 @@
+# ── Secrets — NEVER commit these ─────────────────────────────
+.env
+*.pem
+*.key
+secrets.json
+credentials.json
+access.log
+
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+venv/
+*.egg-info/
+
+# ── OS files ──────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Editor files ──────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp

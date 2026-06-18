@@ -1,0 +1,13 @@
+{
+  "_comment": "Use this in the Auth0 Action test panel (▶ Run button)",
+  "_important": "Replace user_id with a REAL user ID from Auth0 Dashboard -> Users -> click user -> copy User ID",
+  "_note": "Synthetic IDs like 'auth0|test123' will fail the Management API role lookup with a 404",
+
+  "user": {
+    "user_id": "auth0|REPLACE_WITH_REAL_USER_ID",
+    "email": "testuser@example.com",
+    "given_name": "Test",
+    "family_name": "User"
+  },
+  "secrets": {}
+}
